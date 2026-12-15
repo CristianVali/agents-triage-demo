@@ -1,5 +1,6 @@
 import asyncio
 import os
+import sys
 from openai import AsyncOpenAI
 from pydantic import BaseModel
 from agents import Agent, MaxTurnsExceeded, ModelSettings, OpenAIChatCompletionsModel, Runner, handoff, set_tracing_disabled
@@ -42,7 +43,7 @@ triage_agent = Agent(
     model_settings=settings,
 )
 
-QUESTION = "Who was the first president of the United States?"
+QUESTION = " ".join(sys.argv[1:]) or "Who was the first president of the United States?"
 
 async def main():
     try:
